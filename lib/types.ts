@@ -27,17 +27,64 @@ export interface Reference {
   tags: string[];
 }
 
+export interface DesignConsideration {
+  title: string;
+  body: string;
+}
+
+export interface PatternVariation {
+  title: string;
+  body: string;
+}
+
+export interface PatternExample {
+  referenceId: string;
+  caption: string;
+}
+
 export interface Pattern {
   id: string;
   slug: string;
   name: string;
   category: "visualizers" | "states" | "chrome" | "trust";
   definition: string;
+  description: string[];
   whenToUse: string;
+  variations?: PatternVariation[];
+  traits?: string[];
+  designConsiderations: DesignConsideration[];
   principles: string[];
   antiPatterns?: string[];
+  relatedPatternSlugs?: string[];
+  examples?: PatternExample[];
   referenceIds: string[];
   explorationIds?: string[];
+}
+
+export type PhilosophyQuestionStatus = "open" | "draft" | "answered";
+
+export interface PhilosophyQuestion {
+  id: string;
+  prompt: string;
+  context: string;
+  answer: string;
+  status: PhilosophyQuestionStatus;
+  shapeOfAiParallel?: string;
+  relatedPatternSlugs?: string[];
+}
+
+export interface PhilosophyPhase {
+  id: string;
+  number: number;
+  title: string;
+  subtitle: string;
+  intro: string;
+  questions: PhilosophyQuestion[];
+}
+
+export interface Philosophy {
+  intro: string;
+  phases: PhilosophyPhase[];
 }
 
 export interface Exploration {

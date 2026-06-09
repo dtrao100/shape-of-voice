@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGitHubPages ? "/shape-of-voice" : "";
+const basePath = isGitHubPages ? "/contours" : "";
 
 const nextConfig: NextConfig = {
   output: "export",

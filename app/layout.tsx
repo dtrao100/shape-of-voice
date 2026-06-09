@@ -15,7 +15,7 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Shape of Voice · UX patterns for voice agents",
+  title: "Contours · UX patterns for voice agents",
   description:
     "A pattern library for voice agent interfaces — references, principles, and explorations.",
 };

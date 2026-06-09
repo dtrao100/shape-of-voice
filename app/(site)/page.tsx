@@ -20,7 +20,7 @@ export default function HomePage() {
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600">
         The rise of realtime voice agents needs a shared vocabulary — not
-        another component dump. Shape of Voice collects industry references,
+        another component dump. Contours collects industry references,
         distills patterns you approve, then documents where we break the rules.
       </p>
 
@@ -30,6 +30,12 @@ export default function HomePage() {
           className="rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
         >
           Browse {approvedCount} vetted references
+        </Link>
+        <Link
+          href="/philosophy"
+          className="rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-400"
+        >
+          Start philosophy
         </Link>
         <Link
           href="/patterns"
@@ -93,20 +99,25 @@ export default function HomePage() {
         <h2 className="font-[family-name:var(--font-syne)] text-xl font-semibold text-zinc-900">
           How this works
         </h2>
-        <ol className="mt-6 grid gap-6 sm:grid-cols-3">
+        <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               step: "01",
+              title: "Philosophy",
+              body: "Answer the hard questions in your own words — mission, trust, agency.",
+            },
+            {
+              step: "02",
               title: "References",
               body: "Agent + Mobbin pull industry shots. You vet what counts.",
             },
             {
-              step: "02",
+              step: "03",
               title: "Patterns",
               body: "Approved refs become named principles — the canon.",
             },
             {
-              step: "03",
+              step: "04",
               title: "Explorations",
               body: "Break the rules on purpose. Prototypes live here.",
             },

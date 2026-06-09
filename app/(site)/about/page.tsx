@@ -6,7 +6,7 @@ export default function AboutPage() {
       </h1>
       <div className="mt-6 space-y-4 text-zinc-600 leading-relaxed">
         <p>
-          <strong className="font-medium text-zinc-900">Shape of Voice</strong>{" "}
+          <strong className="font-medium text-zinc-900">Contours</strong>{" "}
           is a pattern library for voice agent interfaces — visualizers, session
           states, chrome, and trust cues.
         </p>
@@ -53,6 +53,7 @@ export default function AboutPage() {
           Editorial workflow
         </h2>
         <ol className="list-decimal space-y-2 pl-5 text-sm">
+          <li>You answer phases in <code>content/philosophy.json</code> — fundamentals first</li>
           <li>Agent ingests candidates into <code>content/references.json</code></li>
           <li>You set <code>approved: true</code> and edit notes</li>
           <li>Patterns in <code>content/patterns.json</code> link to approved refs</li>

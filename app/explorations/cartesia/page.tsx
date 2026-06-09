@@ -10,7 +10,7 @@ export default function CartesiaExplorationPage() {
             href="/explorations"
             className="text-sm text-zinc-400 transition-colors hover:text-white"
           >
-            ← Shape of Voice / Explorations
+            ← Contours / Explorations
           </Link>
           <span className="text-xs uppercase tracking-wider text-zinc-500">
             Breaks: waveform-bars

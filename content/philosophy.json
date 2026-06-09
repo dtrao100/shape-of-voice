@@ -1,0 +1,192 @@
+{
+  "intro": "A personal canon for voice agent UX — answer these in your own words over time. Each response becomes a principle others can reference, same spirit as Shape of AI but scoped to voice.",
+  "phases": [
+    {
+      "id": "fundamentals",
+      "number": 1,
+      "title": "Fundamentals & Core Philosophy",
+      "subtitle": "High-level principles",
+      "intro": "Answer these first to ground everything else — mission, context, naturalness, and agency.",
+      "questions": [
+        {
+          "id": "core-mission",
+          "prompt": "What is the core purpose/mission of your voice agent?",
+          "context": "Compare to Shape of AI's focus on helpful, human-centered AI. How does voice uniquely serve that mission — hands-free use, emotional connection, speed in real-world tasks?",
+          "answer": "",
+          "status": "open",
+          "shapeOfAiParallel": "Helpful, human-centered AI"
+        },
+        {
+          "id": "user-context",
+          "prompt": "Who is the user, and in what contexts will they interact?",
+          "context": "Driving, multitasking, accessibility needs, noisy environments, emotional states. How does context change expectations vs. text AI?",
+          "answer": "",
+          "status": "open"
+        },
+        {
+          "id": "natural-trust",
+          "prompt": "What makes a voice interaction feel natural and trustworthy vs. robotic or creepy?",
+          "context": "Voice principles — prosody, pacing, personality, acknowledgment. What mirrors visual 'identifiers' and 'personality' patterns in audio?",
+          "answer": "",
+          "status": "open",
+          "relatedPatternSlugs": ["tone-transparency", "ai-disclosure", "orb-blob"]
+        },
+        {
+          "id": "user-agency",
+          "prompt": "How do you define user agency and control in voice?",
+          "context": "No visual governors like edit buttons or branches — how do you give users veto power, corrections, or escalation without frustration?",
+          "answer": "",
+          "status": "open",
+          "relatedPatternSlugs": ["control-bar", "hybrid-input", "session-states"]
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "number": 2,
+      "title": "Onboarding & Entry Points",
+      "subtitle": "Initial CTA, nudges, suggestions",
+      "intro": "How users start their first voice interaction and overcome the blank canvas without visual templates.",
+      "questions": [
+        {
+          "id": "first-interaction",
+          "prompt": "How does a new user start their first voice interaction?",
+          "context": "Wake word, app open, proactive nudge, or 'Hey Agent, help me with…' What low-barrier equivalents to large open input or example gallery work in audio?",
+          "answer": "",
+          "status": "open",
+          "shapeOfAiParallel": "Initial CTA, Example gallery"
+        },
+        {
+          "id": "early-nudges",
+          "prompt": "What nudges or guidance do you provide early on?",
+          "context": "E.g. 'You can interrupt me anytime by saying wait' or sample phrases. How do you solve the blank canvas problem without visual suggestions or templates?",
+          "answer": "",
+          "status": "open",
+          "shapeOfAiParallel": "Nudges, Suggestions, Templates"
+        }
+      ]
+    },
+    {
+      "id": "prompting",
+      "number": 3,
+      "title": "Prompting & Input Handling",
+      "subtitle": "Open input, follow-up, templates",
+      "intro": "How spoken prompts are received, clarified, structured, and refined without breaking conversational flow.",
+      "questions": [
+        {
+          "id": "open-prompts",
+          "prompt": "How do you handle open-ended spoken prompts?",
+          "context": "What techniques clarify ambiguity in real time — confirmations, follow-up questions — without breaking flow?",
+          "answer": "",
+          "status": "open",
+          "shapeOfAiParallel": "Open input, Follow-up"
+        },
+        {
+          "id": "prompt-structures",
+          "prompt": "What prompt actions or structures fit voice?",
+          "context": "Chained tasks ('Book a flight and add to calendar'), madlibs-style structured requests, summarize/transform content. How do complex requests feel conversational?",
+          "answer": "",
+          "status": "open",
+          "shapeOfAiParallel": "Templates, Chained actions"
+        },
+        {
+          "id": "refinement-iteration",
+          "prompt": "How do you support refinement and iteration?",
+          "context": "Voice equivalents to regenerate, restructure, expand, tuners. E.g. 'Make that more formal' or 'Add details about X.'",
+          "answer": "",
+          "status": "open",
+          "shapeOfAiParallel": "Regenerate, Restructure, Tuners"
+        }
+      ]
+    },
+    {
+      "id": "refinement",
+      "number": 4,
+      "title": "Refinement & Controls",
+      "subtitle": "Tuners, governors",
+      "intro": "Context, oversight, memory, and personalization — all without a visual control panel.",
+      "questions": [
+        {
+          "id": "contextual-tools",
+          "prompt": "What contextual tools or attachments work in voice?",
+          "context": "Referencing past conversations, external data, user memory, files read aloud. How do users manage or correct context?",
+          "answer": "",
+          "status": "open",
+          "relatedPatternSlugs": ["transcript-layout", "session-footprints"]
+        },
+        {
+          "id": "governors",
+          "prompt": "How do you implement governors for oversight?",
+          "context": "Action plans previewed verbally, verification steps, branches for alternatives, stream-of-thought summaries, cost/latency estimates. When and how to pause or escalate to human?",
+          "answer": "",
+          "status": "open",
+          "shapeOfAiParallel": "Governors, Action plans, Verification"
+        },
+        {
+          "id": "memory-personalization",
+          "prompt": "How do you handle memory and personalization?",
+          "context": "What the agent remembers, incognito mode, data controls — all spoken and transparent.",
+          "answer": "",
+          "status": "open",
+          "relatedPatternSlugs": ["session-footprints", "ai-disclosure"]
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "number": 5,
+      "title": "Trust, Transparency & Ethics",
+      "subtitle": "Trust builders, governors",
+      "intro": "Disclosure, reliability signals, and avoiding dark patterns in voice.",
+      "questions": [
+        {
+          "id": "disclosure-trust",
+          "prompt": "How do you disclose it's AI and build trust?",
+          "context": "Upfront, ongoing, watermarks in output, citations/sources, caveats about limitations.",
+          "answer": "",
+          "status": "open",
+          "relatedPatternSlugs": ["ai-disclosure", "tone-transparency"]
+        },
+        {
+          "id": "reliability-indicators",
+          "prompt": "What indicators show reliability and accuracy?",
+          "context": "Confidence levels voiced naturally, sources, verification prompts.",
+          "answer": "",
+          "status": "open"
+        },
+        {
+          "id": "risks-dark-patterns",
+          "prompt": "How do you address risks and dark patterns?",
+          "context": "Avoiding manipulation in sales voice agents, handling bias, consent for recording.",
+          "answer": "",
+          "status": "open",
+          "relatedPatternSlugs": ["mic-consent", "ai-disclosure"]
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "number": 6,
+      "title": "Identity & Experience",
+      "subtitle": "Identifiers, personality",
+      "intro": "What makes the agent recognizable, on-brand, and responsible over time.",
+      "questions": [
+        {
+          "id": "recognizable-brand",
+          "prompt": "What makes your voice agent recognizable and on-brand?",
+          "context": "Voice choice, name, personality traits, consistent tone/phrasing, avatar if multimodal.",
+          "answer": "",
+          "status": "open",
+          "relatedPatternSlugs": ["orb-blob", "character-3d", "tone-transparency"]
+        },
+        {
+          "id": "evolution-ethics",
+          "prompt": "How does the overall shape evolve? What changes with prolonged voice use?",
+          "context": "How user behavior shifts over time. Societal and ethical considerations as voice agents become ambient.",
+          "answer": "",
+          "status": "open"
+        }
+      ]
+    }
+  ]
+}

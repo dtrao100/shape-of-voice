@@ -26,7 +26,7 @@ export default function SiteLayout({
             .
           </p>
           <p className="text-xs text-zinc-400">
-            References → Principles → Explorations
+            Philosophy → References → Patterns → Explorations
           </p>
         </div>
       </footer>

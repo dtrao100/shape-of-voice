@@ -1,6 +1,6 @@
-# Shape of Voice
+# Contours
 
-A pattern library for voice agent interfaces — industry references, distilled principles, and rule-breaking explorations.
+A pattern library for voice agent interfaces — philosophy, industry references, distilled principles, and rule-breaking explorations.
 
 Inspired by [Shape of AI](https://www.shapeof.ai/).
 
@@ -17,10 +17,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Static export deploys automatically on push to `main`.
 
-1. Create a GitHub repo named **`shape-of-voice`**
-2. Push this project to `main`
-3. In repo **Settings → Pages**, set source to **GitHub Actions**
-4. Site URL: `https://<username>.github.io/shape-of-voice/`
+Site URL: `https://dtrao100.github.io/contours/`
 
 Test the Pages build locally:
 
@@ -33,6 +30,7 @@ npx serve out
 
 | File | Purpose |
 |------|---------|
+| `content/philosophy.json` | Personal answers — 6 phases, set `status` and `answer` |
 | `content/references.json` | Industry shots — set `"approved": true` to vet |
 | `content/patterns.json` | Named UX patterns (the canon) |
 | `content/explorations.json` | Prototypes that break the rules |
@@ -40,6 +38,7 @@ npx serve out
 ## Routes
 
 - `/` — Home
+- `/philosophy` — Personal canon (6 phases, 17 questions)
 - `/references` — Vetted industry references
 - `/patterns` — Pattern index
 - `/explorations` — Prototypes (including Cartesia ribbon waveform)

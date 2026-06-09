@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const links = [
+  { href: "/philosophy", label: "Philosophy" },
   { href: "/patterns", label: "Patterns" },
   { href: "/references", label: "References" },
   { href: "/explorations", label: "Explorations" },
@@ -13,7 +14,7 @@ export default function SiteNav() {
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-4">
         <Link href="/" className="group">
           <span className="block font-[family-name:var(--font-syne)] text-lg font-semibold tracking-tight text-zinc-900">
-            Shape of Voice
+            Contours
           </span>
           <span className="block text-[11px] uppercase tracking-[0.14em] text-zinc-400">
             UX patterns for voice agents

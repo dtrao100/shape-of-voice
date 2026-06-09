@@ -5,7 +5,53 @@
     "name": "Aura",
     "category": "visualizers",
     "definition": "A shader-based energy field that reacts to agent state and live audio amplitude.",
+    "description": [
+      "Aura visualizers treat the agent as ambient energy — a living field that breathes, pulses, and shifts hue as the session moves through connecting, listening, thinking, and speaking. Unlike literal waveforms, the motion is expressive and brand-forward: users feel presence before they parse mechanics.",
+      "This pattern works best when voice is the primary modality and the screen has room for a hero visual. The shader becomes the product's face — memorable, differentiable, and emotionally legible at a glance.",
+      "Because shaders are computationally expensive, aura patterns demand performance discipline. The best implementations pair dramatic motion with graceful degradation on low-power devices."
+    ],
     "whenToUse": "When the visualizer is the hero and you need expressive, realtime motion beyond bars or dots.",
+    "variations": [
+      {
+        "title": "Radial bloom",
+        "body": "Energy radiates from center with amplitude-driven scale. Common in consumer assistants and companion apps."
+      },
+      {
+        "title": "Ambient wash",
+        "body": "Full-bleed color field with subtle grain. Background carries state; foreground stays typographic."
+      },
+      {
+        "title": "Particle field",
+        "body": "Discrete points orbit or scatter with audio. Reads more technical than organic bloom."
+      }
+    ],
+    "traits": [
+      "State precedes amplitude — connecting and speaking must look different before audio kicks in.",
+      "Single accent color with optional hue shift; avoid rainbow noise.",
+      "Idle motion is slow; active motion accelerates with speech or mic input."
+    ],
+    "designConsiderations": [
+      {
+        "title": "Encode session state in motion language",
+        "body": "Define distinct motion profiles for connecting, listening, thinking, and speaking before tuning amplitude response. Users should read state in under a second without copy."
+      },
+      {
+        "title": "Treat color as a brand parameter",
+        "body": "Expose one primary accent and optional secondary shift. Aura that changes randomly erodes identity; aura that shifts predictably with state builds recognition."
+      },
+      {
+        "title": "Plan a fallback visualizer",
+        "body": "If WebGL drops frames or fails to initialize, fall back to orb, bars, or static gradient. Never leave users staring at a frozen shader."
+      },
+      {
+        "title": "Keep chrome minimal",
+        "body": "Aura competes with dense UI. Pair with floating pill controls or edge-anchored chrome so the field stays unobstructed."
+      },
+      {
+        "title": "Sync with audio honestly",
+        "body": "Amplitude-driven motion should reflect real input when mic is live. Fake pulsing during silence reads as broken or deceptive."
+      }
+    ],
     "principles": [
       "State drives motion before amplitude — connecting vs listening vs speaking must read instantly.",
       "Color is a brand parameter, not decoration — one accent, optional hue shift.",
@@ -14,6 +60,21 @@
     "antiPatterns": [
       "Aura that animates identically for listening and speaking",
       "Heavy shader on low-power mobile without fallback"
+    ],
+    "relatedPatternSlugs": ["orb-blob", "session-states", "immersive-scene"],
+    "examples": [
+      {
+        "referenceId": "livekit-agents-ui",
+        "caption": "LiveKit Agents UI ships a WebGL aura with explicit connecting, listening, speaking, and thinking states — a reference implementation for state-driven shader motion in dev-facing products."
+      },
+      {
+        "referenceId": "elevenlabs-orb",
+        "caption": "ElevenLabs pairs a shader-like orb with session chrome and transcript, showing how aura can coexist with dense tooling without visual competition."
+      },
+      {
+        "referenceId": "meta-ai-orb",
+        "caption": "Meta AI uses a soft radial bloom as brand identity — expressive enough for consumer scale, restrained enough to sit behind conversation."
+      }
     ],
     "referenceIds": ["livekit-agents-ui", "elevenlabs-orb", "meta-ai-orb"],
     "explorationIds": []
@@ -24,11 +85,67 @@
     "name": "Orb & blob",
     "category": "visualizers",
     "definition": "A reactive sphere or organic form as the agent's visual identity.",
+    "description": [
+      "The orb is voice UI's most recognizable form factor — a soft, breathing sphere that users anthropomorphize instantly. It trades technical precision for personality: the agent feels present, approachable, and ownable as a brand mark.",
+      "Orbs work across consumer and prosumer contexts when paired with clear session state and a transcript safety net. The blob variant stretches the sphere into organic, liquid shapes for more playful or emotional products.",
+      "Unlike minimal dots, orbs claim visual territory. They succeed when the product wants users to remember the agent, not forget the interface."
+    ],
     "whenToUse": "Consumer-facing agents where personality and memorability matter more than density.",
+    "variations": [
+      {
+        "title": "Glass orb",
+        "body": "Specular highlights and depth cues. Premium, calm, Apple-adjacent."
+      },
+      {
+        "title": "Soft blob",
+        "body": "Organic deformation with squash-and-stretch. Playful, companion-like."
+      },
+      {
+        "title": "Ring orb",
+        "body": "Hollow center with reactive rim. Lighter visual weight, still iconic."
+      }
+    ],
+    "designConsiderations": [
+      {
+        "title": "Treat the orb as avatar, not decoration",
+        "body": "Size, placement, and idle motion should feel intentional — centered, confident, with subtle life even when silent."
+      },
+      {
+        "title": "Never float the orb without state context",
+        "body": "Pair with transcript snippet, status label, or chrome that confirms listening vs speaking. An orb alone during silence creates anxiety."
+      },
+      {
+        "title": "Scale motion with audio intensity",
+        "body": "Idle breathing is slow; speech drives larger deformation. Avoid constant high-energy motion that fatigues."
+      },
+      {
+        "title": "Make voice character legible",
+        "body": "When products support multiple voices or tones, the orb can shift color or texture — but changes must be explained in transcript or settings."
+      },
+      {
+        "title": "Respect platform safe areas",
+        "body": "On mobile, orbs often sit above thumb reach. Keep mic and end-call controls anchored, not overlaid on the orb's interactive hit area."
+      }
+    ],
     "principles": [
       "The orb is the avatar — treat it like a logo that breathes.",
       "Pair with transcript or status copy; never float alone without state context.",
       "Idle motion should be subtle; active motion scales with audio."
+    ],
+    "relatedPatternSlugs": ["aura-shader", "tone-transparency", "session-states"],
+    "examples": [
+      {
+        "referenceId": "elevenlabs-orb",
+        "caption": "ElevenLabs centers a reactive orb in a full voice session layout — orb as hero, transcript and controls as supporting cast."
+      },
+      {
+        "referenceId": "meta-ai-orb",
+        "caption": "Meta AI uses the orb as cross-surface brand identity, with tone tags in transcript clarifying how the voice will sound."
+      },
+      {
+        "referenceId": "tolan-orb",
+        "caption": "Tolan pairs a companion orb with character-forward chrome, showing how blob forms support empathy-first agents."
+      }
     ],
     "referenceIds": ["elevenlabs-orb", "meta-ai-orb", "tolan-orb"],
     "explorationIds": []
@@ -39,11 +156,50 @@
     "name": "Minimal dots",
     "category": "visualizers",
     "definition": "Ultra-reduced motion — dots, bars, or rings — with almost no chrome.",
+    "description": [
+      "Minimal dot patterns strip voice UI to its signal: something is listening, something is processing, something is speaking. No orb, no scene — just rhythmic motion that confident products use when audio quality is the hero.",
+      "This pattern signals maturity. ChatGPT Voice, Chrome's read-aloud, and other high-trust surfaces default to dots because users already know what's happening. The UI gets out of the way.",
+      "The risk is ambiguity. Without transcript or strong state differentiation, dots during silence feel like a hung session. Minimal only works when motion language is crisp."
+    ],
     "whenToUse": "Pro tools, power users, or when voice quality is the product and UI should disappear.",
+    "traits": [
+      "Motion carries meaning — distinct rhythms per state, not one looping animation.",
+      "Void or white backgrounds signal confidence; avoid filling space gratuitously.",
+      "Controls may reduce to mic, dismiss, and nothing else during active listening."
+    ],
+    "designConsiderations": [
+      {
+        "title": "Differentiate states through rhythm, not labels",
+        "body": "Listening might pulse slowly; thinking stutters or holds; speaking tracks amplitude. If users need copy to tell states apart, the motion isn't minimal enough — or isn't distinct enough."
+      },
+      {
+        "title": "Don't decorate the void",
+        "body": "Resist gradients, cards, and shadows that compete with the dots. Negative space is part of the pattern."
+      },
+      {
+        "title": "Provide escape hatches",
+        "body": "Even minimal sessions need one-tap end or cancel. Hide controls only during active capture, not permanently."
+      },
+      {
+        "title": "Pair with system indicators",
+        "body": "On mobile and desktop, OS-level mic indicators do heavy lifting. In-app dots must agree with hardware state."
+      }
+    ],
     "principles": [
       "Motion does the work — no labels needed if states are distinct.",
       "White or void backgrounds signal confidence; don't fill space for its own sake.",
       "Mic + dismiss may be the only controls visible during a session."
+    ],
+    "relatedPatternSlugs": ["session-states", "mic-consent", "waveform-bars"],
+    "examples": [
+      {
+        "referenceId": "chatgpt-dots",
+        "caption": "ChatGPT Voice uses understated dot motion on a dark field — the reference for pro-tool minimalism where users trust the model more than the chrome."
+      },
+      {
+        "referenceId": "chrome-dots",
+        "caption": "Chrome's read-aloud indicator proves minimal dots work in system UI: tiny, legible, no narrative chrome required."
+      }
     ],
     "referenceIds": ["chatgpt-dots", "chrome-dots"],
     "explorationIds": []
@@ -54,11 +210,63 @@
     "name": "Waveform & bars",
     "category": "visualizers",
     "definition": "Direct audio mapping — bars, dots, or ribbons tied to frequency or volume.",
+    "description": [
+      "Waveform patterns map UI directly to audio signal. They're honest — users see what the mic hears or what the TTS outputs. That honesty builds trust in dev tools, playgrounds, and anywhere engineers evaluate voice quality.",
+      "Layouts range from symmetric bar spectrums (processing feel) to asymmetric ribbons (live input feel). The Cartesia ribbon exploration sits in this family: expressive motion still tied to audio truth.",
+      "Waveforms invite chrome adjacency: timers, transcripts, and end-call buttons anchor the visualizer so it doesn't float in abstraction."
+    ],
     "whenToUse": "Dev tools, TTS playgrounds, and anywhere honesty about audio signal matters.",
+    "variations": [
+      {
+        "title": "Bar spectrum",
+        "body": "Vertical or horizontal bars by frequency band. Reads as analysis and processing."
+      },
+      {
+        "title": "Line waveform",
+        "body": "Continuous stroke following amplitude over time. Classic audio editor language."
+      },
+      {
+        "title": "Ribbon",
+        "body": "Flowing band tied to volume or synthesis state. More brandable than raw bars."
+      }
+    ],
+    "designConsiderations": [
+      {
+        "title": "Map to real audio when possible",
+        "body": "Fake waveforms erode trust in dev contexts. If synthesis is running, drive motion from output levels; if listening, from mic input."
+      },
+      {
+        "title": "Choose symmetry deliberately",
+        "body": "Symmetric layouts feel like playback or processing; asymmetric feels like live capture. Match layout to the actual modality."
+      },
+      {
+        "title": "Anchor with session chrome",
+        "body": "Pair waveforms with call timer, transcript, and end session. Raw visualization without context feels like a screensaver."
+      },
+      {
+        "title": "Show generation vs playback",
+        "body": "TTS playgrounds should distinguish idle, generating, and playing — same waveform family, different motion profiles."
+      }
+    ],
     "principles": [
       "Map to real audio when possible; fake waveforms erode trust in dev contexts.",
       "Symmetric layouts read as 'processing'; asymmetric reads as 'live input'.",
       "Keep chrome adjacent — call timer, end button, transcript anchor the visualizer."
+    ],
+    "relatedPatternSlugs": ["session-states", "control-bar", "session-footprints"],
+    "examples": [
+      {
+        "referenceId": "hume-playground",
+        "caption": "Hume's playground combines waveform feedback with expressive controls and transcript — the template for emotional TTS dev tools."
+      },
+      {
+        "referenceId": "alipay-waveform",
+        "caption": "Alipay uses waveform bars in a payment-adjacent voice flow, showing the pattern works outside Western assistant conventions."
+      },
+      {
+        "referenceId": "telegram-pulse",
+        "caption": "Telegram's voice message pulse is minimal waveform language embedded in chat chrome — honest motion at messaging scale."
+      }
     ],
     "referenceIds": ["hume-playground", "alipay-waveform", "telegram-pulse"],
     "explorationIds": ["cartesia-ribbon"]
@@ -69,11 +277,45 @@
     "name": "Immersive scene",
     "category": "visualizers",
     "definition": "Full-bleed environment where status text or backdrop replaces a dedicated visualizer.",
+    "description": [
+      "Immersive scenes trade explicit visualizers for mood. Gradient skies, soft blurs, and full-bleed color carry calm and assistant-like presence while typography states what's happening: Listening, Thinking, Ready.",
+      "This pattern suits products that want voice to feel ambient — less 'call with a bot,' more 'room tone with intelligence.' Copilot listening and Gemini voice modes exemplify the approach.",
+      "The danger is vagueness. Without crisp type hierarchy and state copy, immersive scenes feel like loading screens. Motion in the background must be optional; clarity in the foreground is not."
+    ],
     "whenToUse": "Calm, assistant-like experiences where the mood is the interface.",
+    "designConsiderations": [
+      {
+        "title": "Let typography carry state",
+        "body": "'I'm listening' and 'Let me think' must be large, immediate, and unambiguous. Don't rely on background motion alone."
+      },
+      {
+        "title": "Keep background motion subtle",
+        "body": "Atmosphere supports; it doesn't perform. Aggressive parallax or particle fields undermine calm positioning."
+      },
+      {
+        "title": "Use floating pill controls",
+        "body": "Mic, keyboard, and end actions sit in a compact pill so the scene stays uncluttered."
+      },
+      {
+        "title": "Support modality switch",
+        "body": "Immersive voice often pairs with typing escape hatches. Keyboard icon stays visible without breaking the scene."
+      }
+    ],
     "principles": [
       "Typography carries state — 'I'm listening' must be unmistakable.",
       "Background motion is optional; clarity beats atmosphere.",
       "Floating pill controls keep the scene uncluttered."
+    ],
+    "relatedPatternSlugs": ["hybrid-input", "control-bar", "session-states"],
+    "examples": [
+      {
+        "referenceId": "copilot-listening",
+        "caption": "Copilot's listening state uses gradient atmosphere and giant status copy — immersive without a dedicated orb or waveform."
+      },
+      {
+        "referenceId": "gemini-voice",
+        "caption": "Gemini voice layers immersive backdrop with clear session states and hybrid text fallback, balancing mood and utility."
+      }
     ],
     "referenceIds": ["copilot-listening", "gemini-voice"],
     "explorationIds": []
@@ -84,11 +326,45 @@
     "name": "Character / 3D",
     "category": "visualizers",
     "definition": "An avatar or scene replaces an abstract visualizer; motion lives on the character.",
+    "description": [
+      "Character-driven voice UI puts empathy first. Lip-sync, idle fidgets, and expressive poses replace abstract motion — users relate to a who, not a what. Education, companionship, and kids' products gravitate here.",
+      "The character carries brand, but also risk: uncanny motion, ambiguous agency, and implied humanness when the product is AI. Disclosure and transcript become non-negotiable supporting patterns.",
+      "Controls stay grounded. Characters float; mic buttons and end-call actions do not."
+    ],
     "whenToUse": "Education, companionship, or branded agents where empathy outweighs minimalism.",
+    "designConsiderations": [
+      {
+        "title": "Substitute waveform with character motion",
+        "body": "Mouth movement, nods, and idle breathing signal speaking and listening. Don't overlay redundant waveforms on the character."
+      },
+      {
+        "title": "Always provide transcript fallback",
+        "body": "When audio fails or users are in noise-sensitive environments, text must carry the same content without friction."
+      },
+      {
+        "title": "Ground the mic CTA",
+        "body": "Floating characters work; floating primary controls don't. Anchor mic and end session to screen edges or a stable bar."
+      },
+      {
+        "title": "Disclose non-human agency",
+        "body": "Characters invite anthropomorphism. Pair with AI disclosure so users aren't misled about who they're talking to."
+      }
+    ],
     "principles": [
       "Character lip-sync or idle motion substitutes for waveform.",
       "Speech bubble or transcript prevents ambiguity when audio fails.",
       "Mic CTA stays grounded — character floats, controls don't."
+    ],
+    "relatedPatternSlugs": ["ai-disclosure", "transcript-layout", "tone-transparency"],
+    "examples": [
+      {
+        "referenceId": "speak-character",
+        "caption": "Speak centers a 3D character as the voice surface — motion lives on the avatar, not an abstract visualizer."
+      },
+      {
+        "referenceId": "tolan-orb",
+        "caption": "Tolan blends companion character with orb language, showing hybrid approaches when brand wants warmth without full 3D scenes."
+      }
     ],
     "referenceIds": ["speak-character", "tolan-orb"],
     "explorationIds": []
@@ -99,11 +375,54 @@
     "name": "Session states",
     "category": "states",
     "definition": "Visible lifecycle: idle, connecting, listening, thinking, speaking, error.",
+    "description": [
+      "Every voice agent lives or dies on state feedback. Silence without signal reads as broken — users repeat themselves, tap randomly, or abandon. Session states make the invisible pipeline visible: connecting, listening, thinking, speaking, error.",
+      "States can be expressed through visualizer motion, copy, chrome accents, or all three. The best implementations use distinct languages for each anxiety: connecting is uncertainty, thinking is patience, error is recovery.",
+      "Never merge connecting and thinking. They answer different user questions: 'Is it working?' vs 'Is it working on my request?'"
+    ],
     "whenToUse": "Every voice agent. Silence without feedback reads as broken.",
+    "traits": [
+      "Each state needs distinct visual and optional copy.",
+      "Connecting and thinking address different user anxieties.",
+      "Error states must offer recovery — retry, type, or check mic."
+    ],
+    "designConsiderations": [
+      {
+        "title": "Define the full lifecycle upfront",
+        "body": "Map idle, connecting, listening, thinking, speaking, muted, and error before shipping. Gaps in the lifecycle become user confusion in production."
+      },
+      {
+        "title": "Use copy for ambiguous moments",
+        "body": "Thinking especially benefits from short labels — 'One moment' beats a looping animation with no explanation."
+      },
+      {
+        "title": "Design error as a first-class state",
+        "body": "Mic permission denied, network drop, and model timeout each need tailored recovery. Generic 'Something went wrong' is insufficient for voice."
+      },
+      {
+        "title": "Sync visualizer, chrome, and system indicators",
+        "body": "If the orb says listening but the OS mic is off, trust collapses. States must agree across every surface."
+      }
+    ],
     "principles": [
       "Each state needs a distinct visual and optional copy — never reuse the same motion.",
       "Connecting and thinking are different anxieties; don't merge them.",
       "Error must offer recovery — retry, type instead, or check mic."
+    ],
+    "relatedPatternSlugs": ["mic-consent", "control-bar", "waveform-bars"],
+    "examples": [
+      {
+        "referenceId": "gemini-voice",
+        "caption": "Gemini exposes clear listening and thinking phases with distinct visual treatment and hybrid text escape — state clarity at consumer scale."
+      },
+      {
+        "referenceId": "hume-playground",
+        "caption": "Hume labels generation and playback in a dev playground context, showing how states support technical evaluation."
+      },
+      {
+        "referenceId": "livekit-agents-ui",
+        "caption": "LiveKit documents connecting, listening, speaking, and thinking as named shader states — a canonical reference for agent builders."
+      }
     ],
     "referenceIds": ["gemini-voice", "hume-playground", "livekit-agents-ui"],
     "explorationIds": ["cartesia-ribbon"]
@@ -114,7 +433,44 @@
     "name": "Control bar",
     "category": "chrome",
     "definition": "A persistent strip for mic, mute, end session, and secondary actions during voice mode.",
+    "description": [
+      "Voice sessions run longer than a single utterance. Users need persistent escape hatches — mute, end, switch input — without leaving the visualizer or losing context. The control bar is that scaffolding.",
+      "Bars can float as pills over immersive scenes or anchor to the bottom like a call UI. Dev tools favor dense bars with timers and settings; consumer apps favor minimal pills with one destructive action clearly marked.",
+      "The control bar is where trust meets utility: mic state must mirror reality, and end session must never hide behind a menu."
+    ],
     "whenToUse": "Any session longer than a single utterance. Users need escape hatches without leaving the visualizer.",
+    "variations": [
+      {
+        "title": "Floating pill",
+        "body": "Compact capsule over immersive backgrounds. Mic, keyboard, end."
+      },
+      {
+        "title": "Call bar",
+        "body": "Anchored strip with timer, mute, and red end button. Familiar telephony language."
+      },
+      {
+        "title": "Dev toolbar",
+        "body": "Exposes settings, voice picker, and session debug alongside core controls."
+      }
+    ],
+    "designConsiderations": [
+      {
+        "title": "Make end session one tap",
+        "body": "Destructive actions use red fill or equivalent urgency. Never bury hang-up behind overflow menus."
+      },
+      {
+        "title": "Mirror mute and mic state",
+        "body": "If muted, the mic icon must not read active. Sync with OS state when possible."
+      },
+      {
+        "title": "Show session timer when silence is costly",
+        "body": "Elapsed time reduces anxiety during long thinking phases and signals the session is still alive."
+      },
+      {
+        "title": "Match bar density to audience",
+        "body": "Consumer: 3–4 icons max. Pro tools: expose settings without turning the bar into a settings page."
+      }
+    ],
     "principles": [
       "End session must be one tap and visually distinct — red or filled destructive.",
       "Mute and mic state mirror system state; never show active mic when muted.",
@@ -123,6 +479,21 @@
     "antiPatterns": [
       "Hiding end call behind a menu",
       "Mic toggle that looks identical to start listening"
+    ],
+    "relatedPatternSlugs": ["session-states", "mic-consent", "transcript-layout"],
+    "examples": [
+      {
+        "referenceId": "copilot-listening",
+        "caption": "Copilot uses a floating pill for mic and modality switch while the scene stays immersive — chrome without clutter."
+      },
+      {
+        "referenceId": "hume-playground",
+        "caption": "Hume anchors playback controls and settings in a dev-friendly bar adjacent to the visualizer."
+      },
+      {
+        "referenceId": "telegram-pulse",
+        "caption": "Telegram embeds record/stop in message composer chrome — minimal control bar at messaging scale."
+      }
     ],
     "referenceIds": ["copilot-listening", "hume-playground", "telegram-pulse"],
     "explorationIds": []
@@ -133,11 +504,49 @@
     "name": "Transcript layout",
     "category": "chrome",
     "definition": "How spoken and typed messages appear alongside the visualizer — side panel, bottom sheet, or inline stream.",
+    "description": [
+      "Voice is lossy — users mishear, environments are noisy, and responses run long. Transcript layout is the corrective layer: spoken and typed turns rendered as readable history alongside the visualizer.",
+      "Placement shapes the experience. Side panels suit desktop density; bottom stacks suit mobile focus; inline streams suit chat-native products. The constant: transcript and visualizer share session state.",
+      "Tone tags, emotion labels, and tool outputs belong in transcript, not floating over the visualizer. Text is for precision; motion is for presence."
+    ],
     "whenToUse": "When users need to verify what was heard, read long responses, or switch between voice and text.",
+    "designConsiderations": [
+      {
+        "title": "Keep transcript synced with speaking indicator",
+        "body": "Highlight the active utterance while audio plays. Desynced text erodes confidence in both modalities."
+      },
+      {
+        "title": "Put metadata in the text stream",
+        "body": "Tags like [cheerful] or [thinking] set expectations before audio lands. Don't overlay them on the orb."
+      },
+      {
+        "title": "Choose layout for context",
+        "body": "Side panel for multitask desktop; bottom sheet for thumb reach; inline for chat threads."
+      },
+      {
+        "title": "Support scan and copy",
+        "body": "Users quote, share, and fact-check responses. Selectable text is a feature, not an afterthought."
+      }
+    ],
     "principles": [
       "Transcript and visualizer share state — scrolling text should not desync from speaking indicator.",
       "Tone or emotion tags (e.g. [cheerful]) belong in transcript, not floating over the visualizer.",
       "Side panel for desktop density; bottom stack for mobile focus."
+    ],
+    "relatedPatternSlugs": ["tone-transparency", "hybrid-input", "session-footprints"],
+    "examples": [
+      {
+        "referenceId": "elevenlabs-orb",
+        "caption": "ElevenLabs uses a side transcript with the orb visualizer — the canonical split layout for voice dev tools."
+      },
+      {
+        "referenceId": "meta-ai-orb",
+        "caption": "Meta AI renders tone tags inline in transcript before speech plays, teaching users what to expect from expressive output."
+      },
+      {
+        "referenceId": "hume-playground",
+        "caption": "Hume combines transcript with parameter controls, showing how text history supports emotional TTS tuning."
+      }
     ],
     "referenceIds": ["elevenlabs-orb", "meta-ai-orb", "hume-playground"],
     "explorationIds": []
@@ -148,11 +557,49 @@
     "name": "Hybrid input",
     "category": "chrome",
     "definition": "Voice and text coexist in one input surface — mic in the search bar, type to fallback, or hold-to-speak.",
+    "description": [
+      "Not every product is voice-first. Search, tasks, and assistants often treat voice as a mode inside a familiar text field — mic on the right, keyboard always available, results layout stable across modalities.",
+      "Hybrid input lowers the stakes of trying voice. Users who hesitate to 'start a call' with an agent will tap a mic in a search bar. Perplexity and Gemini exemplify the pattern: same destination, multiple on-ramps.",
+      "Avoid duplicating visualizers in chrome and hero. One listening indicator, one results stream."
+    ],
     "whenToUse": "Assistants that are search-first or task-first, where voice is a mode not the whole product.",
+    "designConsiderations": [
+      {
+        "title": "Keep keyboard one tap away",
+        "body": "Voice is optional, not a dead end. Users who start speaking should switch to typing without navigation."
+      },
+      {
+        "title": "Stabilize results layout across modalities",
+        "body": "Switching from voice to text shouldn't reflow the page. Same container, same affordances."
+      },
+      {
+        "title": "Use one listening indicator",
+        "body": "Don't show a search-bar pulse and a full-screen visualizer simultaneously unless modes are truly distinct."
+      },
+      {
+        "title": "Preserve query on modality switch",
+        "body": "Partial speech or typed draft should carry over so users don't repeat themselves."
+      }
+    ],
     "principles": [
       "Voice is optional, not a dead end — keyboard icon always reachable.",
       "Results layout stays stable when input modality switches.",
       "Don't duplicate visualizers in the chrome and the hero."
+    ],
+    "relatedPatternSlugs": ["immersive-scene", "transcript-layout", "session-states"],
+    "examples": [
+      {
+        "referenceId": "perplexity-voice",
+        "caption": "Perplexity embeds voice in the search bar with stable results below — voice as a search mode, not a separate product."
+      },
+      {
+        "referenceId": "gemini-voice",
+        "caption": "Gemini lets users fall back to typing from an immersive voice session without losing context."
+      },
+      {
+        "referenceId": "alipay-waveform",
+        "caption": "Alipay shows voice input inside a transactional flow where text remains the primary trust anchor."
+      }
     ],
     "referenceIds": ["perplexity-voice", "gemini-voice", "alipay-waveform"],
     "explorationIds": []
@@ -163,7 +610,30 @@
     "name": "AI disclosure",
     "category": "trust",
     "definition": "Clear marking that the user is interacting with AI, not a human — in copy, labels, or persistent UI.",
+    "description": [
+      "Voice amplifies anthropomorphism. A warm tone, conversational pacing, and character avatars make users forget they're talking to software. AI disclosure sets honest expectations before that trust calcifies wrong.",
+      "Disclosure belongs in the first session moment — not buried in Terms of Service. It can be copy ('AI assistant'), labels in chrome, or explicit capability limits when stakes are high (medical, financial, legal).",
+      "Shape of AI treats transparency as a design primitive, not legal fine print. Voice products should adopt the same posture: say what it is early, repeat when context changes."
+    ],
     "whenToUse": "Always at session start or in persistent chrome for regulated, consumer, or enterprise contexts.",
+    "designConsiderations": [
+      {
+        "title": "Disclose before first utterance",
+        "body": "Users should know they're talking to AI before they speak. Onboarding, session header, or first-run modal — pick one, don't defer."
+      },
+      {
+        "title": "Avoid false human signals",
+        "body": "Fake profile photos, human names, and 'How can I help you today?' without context imply a person. Intentional characters need intentional disclosure."
+      },
+      {
+        "title": "State capability limits when stakes are high",
+        "body": "For consequential domains, pair disclosure with what the agent cannot do — not just what it is."
+      },
+      {
+        "title": "Repeat on context shift",
+        "body": "Handoff from search to voice, or from chat to phone-like session, deserves a light reminder."
+      }
+    ],
     "principles": [
       "Disclosure before first utterance, not buried in settings.",
       "Avoid human names or avatars that imply a person unless intentionally anthropomorphic.",
@@ -172,6 +642,17 @@
     "antiPatterns": [
       "Fake human profile photos on a known AI product",
       "Disclosure only in terms of service"
+    ],
+    "relatedPatternSlugs": ["character-3d", "mic-consent", "tone-transparency"],
+    "examples": [
+      {
+        "referenceId": "meta-ai-orb",
+        "caption": "Meta AI brands the experience as AI throughout — orb and copy align on non-human agency despite expressive personality."
+      },
+      {
+        "referenceId": "gemini-voice",
+        "caption": "Gemini surfaces Google AI identity in session chrome, pairing immersive voice with clear product labeling."
+      }
     ],
     "referenceIds": ["meta-ai-orb", "gemini-voice"],
     "explorationIds": []
@@ -182,11 +663,49 @@
     "name": "Mic consent & indicator",
     "category": "trust",
     "definition": "System and in-app signals that the microphone is active, with explicit permission where required.",
+    "description": [
+      "Voice products ask for the most intimate permission on the device: always-on listening. Users must never wonder whether they're being recorded. Mic consent and indicators align OS signals, in-app state, and copy into one truth.",
+      "Browser permission dialogs, iOS Dynamic Island dots, and Android indicators are not enemies — they're trust infrastructure. Fight them and users assume the worst.",
+      "First-run consent should explain why in one sentence. 'So I can hear your question' beats a generic permissions wall."
+    ],
     "whenToUse": "Every voice session on web and mobile. Users must never wonder if they're being recorded.",
+    "designConsiderations": [
+      {
+        "title": "Honor OS-level indicators",
+        "body": "Don't hide or contradict system mic dots. In-app listening UI must match hardware state."
+      },
+      {
+        "title": "Explain permission on first ask",
+        "body": "Pre-prompt with product-specific copy before the browser or OS dialog. Users accept more when they understand why."
+      },
+      {
+        "title": "Show listening only when listening",
+        "body": "Visualizers in active-listening mode during idle capture destroy trust and drain attention."
+      },
+      {
+        "title": "Handle denial gracefully",
+        "body": "Mic denied is a first-class error: offer text input, settings link, and retry without shame loops."
+      }
+    ],
     "principles": [
       "Honor OS indicators (Dynamic Island dot, browser tab icon) — don't fight them.",
       "In-app listening state must match hardware state.",
       "First-run permission should explain why mic access is needed in one sentence."
+    ],
+    "relatedPatternSlugs": ["session-states", "control-bar", "ai-disclosure"],
+    "examples": [
+      {
+        "referenceId": "gemini-voice",
+        "caption": "Gemini aligns immersive listening UI with clear mic activation — users see when the session is capturing input."
+      },
+      {
+        "referenceId": "tolan-orb",
+        "caption": "Tolan pairs companion UX with explicit mic engagement before listening begins."
+      },
+      {
+        "referenceId": "telegram-pulse",
+        "caption": "Telegram's hold-to-record pattern makes capture intentional — users know exactly when audio is being taken."
+      }
     ],
     "referenceIds": ["gemini-voice", "tolan-orb", "telegram-pulse"],
     "explorationIds": []
@@ -197,11 +716,49 @@
     "name": "Tone transparency",
     "category": "trust",
     "definition": "Surfacing how the agent will sound — tone tags, voice picker, or expressiveness controls before and during speech.",
+    "description": [
+      "Expressive TTS introduces a new uncertainty: not just what the agent will say, but how it will sound. Tone transparency answers that before audio plays — through inline tags, voice previews, or visible parameter controls.",
+      "This pattern matters most when emotion is a feature. Hume, ElevenLabs, and Meta AI all surface tone differently, but the principle holds: predictable voice character builds trust; surprise erodes it.",
+      "Transparency doesn't mean cluttered UI. One tag, one preview button, or one settings drawer can suffice."
+    ],
     "whenToUse": "Expressive TTS, emotional agents, or any product where voice character affects trust.",
+    "designConsiderations": [
+      {
+        "title": "Preview before long playback",
+        "body": "Let users hear a sample or see a tag before committing to a lengthy response."
+      },
+      {
+        "title": "Put tone metadata in transcript",
+        "body": "Inline [cheerful] or [whisper] tags teach the model's expressive range in context."
+      },
+      {
+        "title": "Keep voice settings nearby",
+        "body": "Voice picker and expressiveness sliders belong in session chrome, not account settings three levels deep."
+      },
+      {
+        "title": "Match tag to audio",
+        "body": "If transcript says [calm] and audio is shouty, users lose faith in every subsequent tag."
+      }
+    ],
     "principles": [
       "Inline tags like [cheerful] in transcript set expectations before audio plays.",
       "Voice settings belong one tap away, not hidden in account settings.",
       "Preview or sample before committing to a long response."
+    ],
+    "relatedPatternSlugs": ["transcript-layout", "orb-blob", "session-footprints"],
+    "examples": [
+      {
+        "referenceId": "meta-ai-orb",
+        "caption": "Meta AI shows expressive tags in transcript before speech — users learn the voice's range turn by turn."
+      },
+      {
+        "referenceId": "elevenlabs-orb",
+        "caption": "ElevenLabs exposes voice selection and preview in session chrome — transparency for builders and end users."
+      },
+      {
+        "referenceId": "livekit-agents-ui",
+        "caption": "LiveKit documents voice and state parameters for implementers, modeling how dev tools can expose tone configuration."
+      }
     ],
     "referenceIds": ["meta-ai-orb", "elevenlabs-orb", "livekit-agents-ui"],
     "explorationIds": []
@@ -212,11 +769,49 @@
     "name": "Session footprints",
     "category": "trust",
     "definition": "Traceability from prompt to response — timers, message history, and visible session boundaries.",
+    "description": [
+      "Voice feels ephemeral — words disappear into air. Session footprints make the interaction auditable: message history, elapsed time, clear session end, and visible boundaries between turns.",
+      "Footprints reduce anxiety during silence (the timer proves the session is alive) and support accountability in support, dev, and enterprise workflows. Users can reconstruct what happened without asking the agent to repeat everything.",
+      "Session end should reset memory expectations unless persistent memory is an explicit, disclosed feature."
+    ],
     "whenToUse": "Dev tools, support workflows, and any agent where users need to audit what happened.",
+    "designConsiderations": [
+      {
+        "title": "Show elapsed time in long sessions",
+        "body": "A call timer signals liveness during thinking gaps and sets boundaries for billed or limited sessions."
+      },
+      {
+        "title": "Persist turn history in view",
+        "body": "Scrollable history lets users verify prior context without re-prompting."
+      },
+      {
+        "title": "Make session end explicit",
+        "body": "Clear hang-up resets the mental model. Ambiguous 'idle' that still listens feels invasive."
+      },
+      {
+        "title": "Separate sessions visually",
+        "body": "When users start again, show a new thread or divider so prior context doesn't blur."
+      }
+    ],
     "principles": [
       "Session timer in call bar reduces anxiety during silence.",
       "History panel lets users return to prior context without re-explaining.",
       "Clear session end resets memory expectations unless memory is explicit."
+    ],
+    "relatedPatternSlugs": ["transcript-layout", "control-bar", "session-states"],
+    "examples": [
+      {
+        "referenceId": "elevenlabs-orb",
+        "caption": "ElevenLabs keeps transcript history in view throughout the session — footprints for voice output evaluation."
+      },
+      {
+        "referenceId": "hume-playground",
+        "caption": "Hume's playground preserves generation history and parameters, supporting iterative dev workflows."
+      },
+      {
+        "referenceId": "copilot-listening",
+        "caption": "Copilot's session chrome implies clear session boundaries between listening episodes and typed fallback."
+      }
     ],
     "referenceIds": ["elevenlabs-orb", "hume-playground", "copilot-listening"],
     "explorationIds": []

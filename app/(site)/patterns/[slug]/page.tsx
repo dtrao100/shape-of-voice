@@ -85,6 +85,8 @@ export default async function PatternPage({
   if (!pattern) notFound();
 
   const related = getRelatedPatterns(pattern);
+  const description = pattern.description ?? [pattern.definition];
+  const designConsiderations = pattern.designConsiderations ?? [];
   const linkedExplorations = (pattern.explorationIds ?? [])
     .map((id) => explorations.find((e) => e.id === id))
     .filter(Boolean);
@@ -133,7 +135,7 @@ export default async function PatternPage({
             Description
           </h2>
           <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed text-zinc-700">
-            {pattern.description.map((paragraph, index) => (
+            {description.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
@@ -183,7 +185,7 @@ export default async function PatternPage({
             Design considerations
           </h2>
           <ul className="mt-6 max-w-3xl space-y-6">
-            {pattern.designConsiderations.map((item) => (
+            {designConsiderations.map((item) => (
               <li key={item.title} className="leading-relaxed text-zinc-700">
                 <span className="font-medium text-zinc-900">{item.title}.</span>{" "}
                 {item.body}

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "aura-shader",
+    "slug": "aura-shader",
+    "name": "Aura",
+    "category": "visualizers",
+    "definition": "A shader-based energy field that reacts to agent state and live audio amplitude.",
+    "whenToUse": "When the visualizer is the hero and you need expressive, realtime motion beyond bars or dots.",
+    "principles": [
+      "State drives motion before amplitude — connecting vs listening vs speaking must read instantly.",
+      "Color is a brand parameter, not decoration — one accent, optional hue shift.",
+      "Shader must stay realtime — if it drops frames, fall back to a simpler visualizer."
+    ],
+    "antiPatterns": [
+      "Aura that animates identically for listening and speaking",
+      "Heavy shader on low-power mobile without fallback"
+    ],
+    "referenceIds": ["livekit-agents-ui", "elevenlabs-orb", "meta-ai-orb"],
+    "explorationIds": []
+  },
+  {
+    "id": "orb-blob",
+    "slug": "orb-blob",
+    "name": "Orb & blob",
+    "category": "visualizers",
+    "definition": "A reactive sphere or organic form as the agent's visual identity.",
+    "whenToUse": "Consumer-facing agents where personality and memorability matter more than density.",
+    "principles": [
+      "The orb is the avatar — treat it like a logo that breathes.",
+      "Pair with transcript or status copy; never float alone without state context.",
+      "Idle motion should be subtle; active motion scales with audio."
+    ],
+    "referenceIds": ["elevenlabs-orb", "meta-ai-orb", "tolan-orb"],
+    "explorationIds": []
+  },
+  {
+    "id": "minimal-dots",
+    "slug": "minimal-dots",
+    "name": "Minimal dots",
+    "category": "visualizers",
+    "definition": "Ultra-reduced motion — dots, bars, or rings — with almost no chrome.",
+    "whenToUse": "Pro tools, power users, or when voice quality is the product and UI should disappear.",
+    "principles": [
+      "Motion does the work — no labels needed if states are distinct.",
+      "White or void backgrounds signal confidence; don't fill space for its own sake.",
+      "Mic + dismiss may be the only controls visible during a session."
+    ],
+    "referenceIds": ["chatgpt-dots", "chrome-dots"],
+    "explorationIds": []
+  },
+  {
+    "id": "waveform-bars",
+    "slug": "waveform-bars",
+    "name": "Waveform & bars",
+    "category": "visualizers",
+    "definition": "Direct audio mapping — bars, dots, or ribbons tied to frequency or volume.",
+    "whenToUse": "Dev tools, TTS playgrounds, and anywhere honesty about audio signal matters.",
+    "principles": [
+      "Map to real audio when possible; fake waveforms erode trust in dev contexts.",
+      "Symmetric layouts read as 'processing'; asymmetric reads as 'live input'.",
+      "Keep chrome adjacent — call timer, end button, transcript anchor the visualizer."
+    ],
+    "referenceIds": ["hume-playground", "alipay-waveform", "telegram-pulse"],
+    "explorationIds": ["cartesia-ribbon"]
+  },
+  {
+    "id": "immersive-scene",
+    "slug": "immersive-scene",
+    "name": "Immersive scene",
+    "category": "visualizers",
+    "definition": "Full-bleed environment where status text or backdrop replaces a dedicated visualizer.",
+    "whenToUse": "Calm, assistant-like experiences where the mood is the interface.",
+    "principles": [
+      "Typography carries state — 'I'm listening' must be unmistakable.",
+      "Background motion is optional; clarity beats atmosphere.",
+      "Floating pill controls keep the scene uncluttered."
+    ],
+    "referenceIds": ["copilot-listening", "gemini-voice"],
+    "explorationIds": []
+  },
+  {
+    "id": "character-3d",
+    "slug": "character-3d",
+    "name": "Character / 3D",
+    "category": "visualizers",
+    "definition": "An avatar or scene replaces an abstract visualizer; motion lives on the character.",
+    "whenToUse": "Education, companionship, or branded agents where empathy outweighs minimalism.",
+    "principles": [
+      "Character lip-sync or idle motion substitutes for waveform.",
+      "Speech bubble or transcript prevents ambiguity when audio fails.",
+      "Mic CTA stays grounded — character floats, controls don't."
+    ],
+    "referenceIds": ["speak-character", "tolan-orb"],
+    "explorationIds": []
+  },
+  {
+    "id": "session-states",
+    "slug": "session-states",
+    "name": "Session states",
+    "category": "states",
+    "definition": "Visible lifecycle: idle, connecting, listening, thinking, speaking, error.",
+    "whenToUse": "Every voice agent. Silence without feedback reads as broken.",
+    "principles": [
+      "Each state needs a distinct visual and optional copy — never reuse the same motion.",
+      "Connecting and thinking are different anxieties; don't merge them.",
+      "Error must offer recovery — retry, type instead, or check mic."
+    ],
+    "referenceIds": ["gemini-voice", "hume-playground", "livekit-agents-ui"],
+    "explorationIds": ["cartesia-ribbon"]
+  },
+  {
+    "id": "control-bar",
+    "slug": "control-bar",
+    "name": "Control bar",
+    "category": "chrome",
+    "definition": "A persistent strip for mic, mute, end session, and secondary actions during voice mode.",
+    "whenToUse": "Any session longer than a single utterance. Users need escape hatches without leaving the visualizer.",
+    "principles": [
+      "End session must be one tap and visually distinct — red or filled destructive.",
+      "Mute and mic state mirror system state; never show active mic when muted.",
+      "Floating pill works for immersive scenes; anchored bar works for dev tools."
+    ],
+    "antiPatterns": [
+      "Hiding end call behind a menu",
+      "Mic toggle that looks identical to start listening"
+    ],
+    "referenceIds": ["copilot-listening", "hume-playground", "telegram-pulse"],
+    "explorationIds": []
+  },
+  {
+    "id": "transcript-layout",
+    "slug": "transcript-layout",
+    "name": "Transcript layout",
+    "category": "chrome",
+    "definition": "How spoken and typed messages appear alongside the visualizer — side panel, bottom sheet, or inline stream.",
+    "whenToUse": "When users need to verify what was heard, read long responses, or switch between voice and text.",
+    "principles": [
+      "Transcript and visualizer share state — scrolling text should not desync from speaking indicator.",
+      "Tone or emotion tags (e.g. [cheerful]) belong in transcript, not floating over the visualizer.",
+      "Side panel for desktop density; bottom stack for mobile focus."
+    ],
+    "referenceIds": ["elevenlabs-orb", "meta-ai-orb", "hume-playground"],
+    "explorationIds": []
+  },
+  {
+    "id": "hybrid-input",
+    "slug": "hybrid-input",
+    "name": "Hybrid input",
+    "category": "chrome",
+    "definition": "Voice and text coexist in one input surface — mic in the search bar, type to fallback, or hold-to-speak.",
+    "whenToUse": "Assistants that are search-first or task-first, where voice is a mode not the whole product.",
+    "principles": [
+      "Voice is optional, not a dead end — keyboard icon always reachable.",
+      "Results layout stays stable when input modality switches.",
+      "Don't duplicate visualizers in the chrome and the hero."
+    ],
+    "referenceIds": ["perplexity-voice", "gemini-voice", "alipay-waveform"],
+    "explorationIds": []
+  },
+  {
+    "id": "ai-disclosure",
+    "slug": "ai-disclosure",
+    "name": "AI disclosure",
+    "category": "trust",
+    "definition": "Clear marking that the user is interacting with AI, not a human — in copy, labels, or persistent UI.",
+    "whenToUse": "Always at session start or in persistent chrome for regulated, consumer, or enterprise contexts.",
+    "principles": [
+      "Disclosure before first utterance, not buried in settings.",
+      "Avoid human names or avatars that imply a person unless intentionally anthropomorphic.",
+      "Pair with model or capability limits when stakes are high."
+    ],
+    "antiPatterns": [
+      "Fake human profile photos on a known AI product",
+      "Disclosure only in terms of service"
+    ],
+    "referenceIds": ["meta-ai-orb", "gemini-voice"],
+    "explorationIds": []
+  },
+  {
+    "id": "mic-consent",
+    "slug": "mic-consent",
+    "name": "Mic consent & indicator",
+    "category": "trust",
+    "definition": "System and in-app signals that the microphone is active, with explicit permission where required.",
+    "whenToUse": "Every voice session on web and mobile. Users must never wonder if they're being recorded.",
+    "principles": [
+      "Honor OS indicators (Dynamic Island dot, browser tab icon) — don't fight them.",
+      "In-app listening state must match hardware state.",
+      "First-run permission should explain why mic access is needed in one sentence."
+    ],
+    "referenceIds": ["gemini-voice", "tolan-orb", "telegram-pulse"],
+    "explorationIds": []
+  },
+  {
+    "id": "tone-transparency",
+    "slug": "tone-transparency",
+    "name": "Tone transparency",
+    "category": "trust",
+    "definition": "Surfacing how the agent will sound — tone tags, voice picker, or expressiveness controls before and during speech.",
+    "whenToUse": "Expressive TTS, emotional agents, or any product where voice character affects trust.",
+    "principles": [
+      "Inline tags like [cheerful] in transcript set expectations before audio plays.",
+      "Voice settings belong one tap away, not hidden in account settings.",
+      "Preview or sample before committing to a long response."
+    ],
+    "referenceIds": ["meta-ai-orb", "elevenlabs-orb", "livekit-agents-ui"],
+    "explorationIds": []
+  },
+  {
+    "id": "session-footprints",
+    "slug": "session-footprints",
+    "name": "Session footprints",
+    "category": "trust",
+    "definition": "Traceability from prompt to response — timers, message history, and visible session boundaries.",
+    "whenToUse": "Dev tools, support workflows, and any agent where users need to audit what happened.",
+    "principles": [
+      "Session timer in call bar reduces anxiety during silence.",
+      "History panel lets users return to prior context without re-explaining.",
+      "Clear session end resets memory expectations unless memory is explicit."
+    ],
+    "referenceIds": ["elevenlabs-orb", "hume-playground", "copilot-listening"],
+    "explorationIds": []
+  }
+]

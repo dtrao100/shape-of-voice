@@ -1,0 +1,11 @@
+[
+  {
+    "id": "cartesia-ribbon",
+    "slug": "cartesia",
+    "name": "Cartesia ribbon waveform",
+    "description": "Teal ribbon visualizer with idle → generating → playing states. Dev-tool lane exploration.",
+    "href": "/explorations/cartesia",
+    "breaksPatterns": ["waveform-bars"],
+    "status": "live"
+  }
+]
